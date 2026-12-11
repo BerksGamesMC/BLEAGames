@@ -30,6 +30,7 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(1.8rem,5vw,2.8rem);line
 .item .b{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
 .item .tag{font-size:.75rem;color:var(--accent)}
 .item h3{font-size:1.05rem}
+.price{font-family:'Chakra Petch',sans-serif;font-size:1.3rem;font-weight:700;color:var(--accent)}
 .item p{color:var(--muted);font-size:.9rem;white-space:pre-wrap}
 .row{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
 .row a,.row button{flex:1;text-align:center;text-decoration:none;padding:9px;border-radius:9px;font-size:.85rem;font-weight:600}
@@ -69,6 +70,7 @@ textarea{min-height:90px}
   <h2 style="font-family:'Chakra Petch'">Yeni elan</h2>
   <label>Kataloq</label><select id="fCat"></select>
   <label>Elan adı</label><input id="fTitle" maxlength="80">
+  <label>Qiymət (AZN)</label><input id="fPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="məs. 25">
   <label>Elan açıqlaması</label><textarea id="fDesc" maxlength="1500"></textarea>
   <label>Elan şəkli</label><input type="file" id="fImg" accept="image/*">
   <label>Mobil nömrə</label><input value="+994 99 740 79 39" disabled>
@@ -129,10 +131,10 @@ function draw(){
       <div class="b">
         <span class="tag">${esc(i.cat)}</span>
         <h3>${esc(i.title)}</h3>
+        ${i.price ? `<div class="price">${esc(i.price)} ₼</div>` : ""}
         <p>${esc(i.desc)}</p>
         <div class="row">
-          <a class="wa" href="https://wa.me/${PHONE_RAW}?text=${encodeURIComponent("Salam, elan: " + i.title)}" target="_blank" rel="noopener">WhatsApp</a>
-          <a class="tel" href="tel:+${PHONE_RAW}">${PHONE}</a>
+          <a class="wa" href="https://wa.me/${PHONE_RAW}?text=${encodeURIComponent("Salam, elan: " + i.title + (i.price ? " — " + i.price + " AZN" : ""))}" target="_blank" rel="noopener">WhatsApp ilə yaz</a>
           <button class="share" data-s="${i.id}" aria-label="Paylaş">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
           </button>
@@ -193,13 +195,13 @@ function shrink(file){
 $("fab").onclick = () => $("dlg").showModal();
 $("cancel").onclick = () => $("dlg").close();
 $("save").onclick = async () => {
-  const title = $("fTitle").value.trim(), desc = $("fDesc").value.trim(), f = $("fImg").files[0];
+  const price = $("fPrice").value.trim(), title = $("fTitle").value.trim(), desc = $("fDesc").value.trim(), f = $("fImg").files[0];
   if (!title) return toast("Elan adını yazın");
   $("save").disabled = true;
   try {
     const img = f ? await shrink(f) : "";
-    await push(ref(db, "elanlar"), { cat: $("fCat").value, title, desc, img, phone: PHONE, createdAt: serverTimestamp() });
-    $("dlg").close(); $("fTitle").value = $("fDesc").value = ""; $("fImg").value = "";
+    await push(ref(db, "elanlar"), { cat: $("fCat").value, title, price, desc, img, phone: PHONE, createdAt: serverTimestamp() });
+    $("dlg").close(); $("fTitle").value = $("fDesc").value = $("fPrice").value = ""; $("fImg").value = "";
     toast("Elan paylaşıldı");
   } catch { toast("Paylaşılmadı — admin girişini yoxlayın"); }
   $("save").disabled = false;
