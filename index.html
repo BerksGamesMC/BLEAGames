@@ -140,9 +140,7 @@ textarea{min-height:90px}
 <div id="toast"></div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getDatabase, ref, push, remove, onValue, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+let initializeApp, getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, getDatabase, ref, push, remove, onValue, serverTimestamp, auth, db;
 
 const firebaseConfig = {
   apiKey: "AIzaSyAyAvj9cWH4whxBG5cne4w3qoFW3R25e0c",
@@ -165,7 +163,6 @@ const T = {
   az:{bar:"Sifarişlər WhatsApp ilə qəbul olunur: "+PHONE,h1:"Noel",h2:"Kampaniyası",sub:"PlayStation oyunları, balans və hesablar — sifarişi sepetdən WhatsApp-a göndər.",load:"Yüklənir…",newAd:"+ Elan əlavə et",newAdT:"Yeni elan",cats:"Kataloqlar",all:"Hamısı",cart:"Sepet",total:"Cəmi",order:"WhatsApp ilə sifariş ver",clear:"Sepeti təmizlə",fCat:"Kataloq",fTitle:"Elan adı",fPrice:"Qiymət (AZN)",fDesc:"Elan açıqlaması",fImg:"Elan şəkli (3:4 şaquli tövsiyə olunur)",fPhone:"Mobil nömrə",cancel:"Ləğv et",share:"Paylaş",search:"Oyun və ya hesab axtar…",addC:"Sepetə at",added:"Sepetə əlavə olundu",none:"Bu kataloqda elan tapılmadı.",emptyC:"Sepet boşdur",login:"Giriş",logout:"Çıxış",del:"Sil",delQ:"Silmək üçün yenidən basın",deleted:"Elan silindi",copied:"Link kopyalandı",close:"Bağla",wa:"WhatsApp ilə yaz",hi:"Salam, sifariş vermək istəyirəm:",hi1:"Salam, elan:",fail:"Paylaşılmadı — admin girişini yoxlayın",needT:"Elan adını yazın",posted:"Elan paylaşıldı"},
   tr:{bar:"Siparişler WhatsApp ile alınır: "+PHONE,h1:"Noel",h2:"Kampanyası",sub:"PlayStation oyunları, bakiye ve hesaplar — siparişi sepetten WhatsApp'a gönder.",load:"Yükleniyor…",newAd:"+ İlan ekle",newAdT:"Yeni ilan",cats:"Kataloglar",all:"Tümü",cart:"Sepet",total:"Toplam",order:"WhatsApp ile sipariş ver",clear:"Sepeti temizle",fCat:"Katalog",fTitle:"İlan adı",fPrice:"Fiyat (AZN)",fDesc:"İlan açıklaması",fImg:"İlan görseli (3:4 dikey önerilir)",fPhone:"Cep numarası",cancel:"İptal",share:"Paylaş",search:"Oyun veya hesap ara…",addC:"Sepete at",added:"Sepete eklendi",none:"Bu katalogda ilan bulunamadı.",emptyC:"Sepet boş",login:"Giriş",logout:"Çıkış",del:"Sil",delQ:"Silmek için tekrar basın",deleted:"İlan silindi",copied:"Link kopyalandı",close:"Kapat",wa:"WhatsApp ile yaz",hi:"Merhaba, sipariş vermek istiyorum:",hi1:"Merhaba, ilan:",fail:"Paylaşılmadı — admin girişini kontrol edin",needT:"İlan adını yazın",posted:"İlan paylaşıldı"}
 };
-const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getDatabase(app);
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let lang = "az", items = [], cur = "all", term = "", isAdmin = false, user = null, cart = {};
@@ -201,7 +198,7 @@ function drawUser(){
     ? `<p style="font-size:.85rem;color:var(--muted);margin-bottom:8px">${esc(user.email)}${isAdmin?" (admin)":""}</p><button class="mi" id="out">${t("logout")}</button>`
     : `<button class="mi" id="login">🔑 ${t("login")}</button>`;
   if (user) $("out").onclick = () => { signOut(auth); closeAll(); };
-  else $("login").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).then(closeAll).catch(() => toast("Error"));
+  else $("login").onclick = () => { if (!signInWithPopup) return toast("Firebase..."); signInWithPopup(auth, new GoogleAuthProvider()).then(closeAll).catch(() => toast("Error")); };
 }
 
 function draw(){
@@ -251,4 +248,74 @@ async function share(id){
 let arm = null;
 async function removeItem(id){
   if (arm !== id) { arm = id; toast(t("delQ")); setTimeout(() => arm = null, 3000); return; }
-  await remove(ref(db, "elanlar/" + id)); delete cart[id]; saveCart(); toast(t("d
+  await remove(ref(db, "elanlar/" + id)); delete cart[id]; saveCart(); toast(t("deleted"));
+}
+
+// sepet
+function addCart(id){ cart[id] = (cart[id] || 0) + 1; saveCart(); drawCart(); toast(t("added")); }
+function drawCart(){
+  const rows = Object.entries(cart).map(([id, n]) => ({ i: items.find(x => x.id === id), n })).filter(r => r.i)
+const cnt = rows.reduce((a, r) => a + r.n, 0), sum = rows.reduce((a, r) => a + (parseFloat(r.i.price) || 0) * r.n, 0);
+  $("cCount").style.display = cnt ? "grid" : "none"; $("cCount").textContent = cnt;
+  $("cItems").innerHTML = rows.length ? rows.map(r => `<div class="ci">${r.i.img ? `<img src="${r.i.img}" alt="">` : ""}<div>${esc(r.i.title)}<br><small>${r.i.price ? esc(r.i.price) + " ₼" : ""}</small></div><div class="q"><button data-m="${r.i.id}">−</button>${r.n}<button data-p="${r.i.id}">+</button></div></div>`).join("") : `<p style="color:var(--muted);padding:20px 0">${t("emptyC")}</p>`;
+  $("cTot").textContent = sum.toFixed(2).replace(/\.00$/, "") + " ₼";
+  const txt = t("hi") + "\n" + rows.map((r, k) => `${k+1}) ${r.i.title} x${r.n}${r.i.price ? " — " + (parseFloat(r.i.price) * r.n) + " AZN" : ""}`).join("\n") + `\n${t("total")}: ${sum} AZN`;
+  $("order").href = rows.length ? `https://wa.me/${WA}?text=${encodeURIComponent(txt)}` : "#";
+  document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { cart[b.dataset.p]++; saveCart(); drawCart(); });
+  document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { if (--cart[b.dataset.m] <= 0) delete cart[b.dataset.m]; saveCart(); drawCart(); });
+}
+$("clear").onclick = () => { cart = {}; saveCart(); drawCart(); };
+
+// panellər
+const closeAll = () => { $("ov").classList.remove("on"); $("menu").classList.remove("on"); $("cart").classList.remove("on"); };
+const openP = id => { $("ov").classList.add("on"); $(id).classList.add("on"); };
+$("mBtn").onclick = () => openP("menu"); $("cBtn").onclick = () => openP("cart"); $("ov").onclick = closeAll;
+$("sBtn").onclick = () => { $("sbar").classList.toggle("on"); if ($("sbar").classList.contains("on")) $("q").focus(); };
+$("q").oninput = e => { term = e.target.value.trim(); draw(); };
+
+async function initFB(){
+  try {
+    const V = "https://www.gstatic.com/firebasejs/10.12.2/";
+    const [A, B, C] = await Promise.all([import(V + "firebase-app.js"), import(V + "firebase-auth.js"), import(V + "firebase-database.js")]);
+    ({ initializeApp } = A); ({ getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } = B);
+    ({ getDatabase, ref, push, remove, onValue, serverTimestamp } = C);
+    const app = initializeApp(firebaseConfig); auth = getAuth(app); db = getDatabase(app);
+let firstLoad = true;
+onValue(ref(db, "elanlar"), snap => {
+  items = Object.entries(snap.val() || {}).map(([id, d]) => ({ id, ...d })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  draw(); drawCart();
+  if (firstLoad && location.hash.startsWith("#e-")) openDet(location.hash.slice(3));
+  firstLoad = false;
+}, () => $("grid").innerHTML = `<div class="empty">Error</div>`);
+
+onAuthStateChanged(auth, u => { user = u; isAdmin = !!u && u.email === ADMIN; $("fab").style.display = isAdmin ? "block" : "none"; drawUser(); draw(); });
+  } catch (e) {
+    console.error(e); $("grid").innerHTML = `<div class="empty">⚠️ Firebase yüklənmədi. İnternetinizi yoxlayıb səhifəni yeniləyin.</div>`;
+  }
+}
+
+function shrink(file){
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => { const s = Math.min(1, 900 / img.width), c = document.createElement("canvas"); c.width = img.width * s; c.height = img.height * s; c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", .78)); };
+    img.onerror = rej; img.src = URL.createObjectURL(file);
+  });
+}
+$("fab").onclick = () => $("dlg").showModal();
+$("cancel").onclick = () => $("dlg").close();
+$("save").onclick = async () => {
+  const title = $("fTitle").value.trim(), price = $("fPrice").value.trim(), desc = $("fDesc").value.trim(), f = $("fImg").files[0];
+  if (!title) return toast(t("needT"));
+  $("save").disabled = true;
+  try {
+    const img = f ? await shrink(f) : "";
+    await push(ref(db, "elanlar"), { cat: $("fCat").value, title, price, desc, img, phone: PHONE, createdAt: serverTimestamp() });
+    $("dlg").close(); $("fTitle").value = $("fPrice").value = $("fDesc").value = ""; $("fImg").value = ""; toast(t("posted"));
+  } catch { toast(t("fail")); }
+  $("save").disabled = false;
+};
+applyLang();
+initFB();
+</script>
+</body>
+</html>
