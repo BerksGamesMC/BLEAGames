@@ -145,7 +145,15 @@ textarea{min-height:90px}
 </dialog>
 <div id="toast"></div>
 
-<script type="module">
+<script>
+window.__brkOK=false;
+function brkErr(m){var d=document.getElementById("brkerr");if(!d){d=document.createElement("div");d.id="brkerr";d.style.cssText="position:fixed;left:8px;right:8px;bottom:80px;z-index:99;background:#b00020;color:#fff;padding:10px;border-radius:10px;font:12px/1.4 monospace;word-break:break-word";document.body.appendChild(d)}d.textContent="⚠️ "+m}
+window.addEventListener("error",function(e){brkErr((e.message||"error")+" (line "+e.lineno+")")});
+window.addEventListener("unhandledrejection",function(e){brkErr("promise: "+(e.reason&&e.reason.message||e.reason))});
+setTimeout(function(){if(!window.__brkOK)brkErr("JS başlamadı. Fayl düzgün yüklənməyib. Əvvəlki GitHub faylını silib yenisini Upload edin.")},3500);
+</script>
+<script>
+window.__brkOK=true;
 let initializeApp, getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, getDatabase, ref, push, remove, onValue, serverTimestamp, auth, db;
 
 const firebaseConfig = {
@@ -242,7 +250,7 @@ function openDet(id){
     <h2 style="margin:4px 0">${esc(i.title)}</h2>
     ${i.price ? `<div style="font-family:'Chakra Petch';font-size:1.5rem;color:var(--gold)">${esc(i.price)} ₼</div>` : ""}
     <p style="color:var(--muted);white-space:pre-wrap;margin-top:8px">${esc(i.desc)}</p>
-    <div class="gap"><button class="add" id="dA">🛒 ${t("addC")}</button><a class="wa" style="padding:10px" href="https://wa.me/${WA}?text=${en
+    <div class="gap"><button class="add" id="dA">🛒 ${t("addC")}</button><a class="wa" style="padding:10px" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${t("wa")}</a></div>
     <div class="gap"><button style="border:1px solid var(--line)" id="dS">↗ ${t("share")}</button><button style="border:1px solid var(--line)" id="dC">${t("close")}</button></div>`;
   $("dA").onclick = () => addCart(id); $("dS").onclick = () => share(id); $("dC").onclick = () => $("det").close();
   $("det").showModal();
@@ -326,4 +334,3 @@ initFB();
 </script>
 </body>
 </html>
-                                                                                                                                     
