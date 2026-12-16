@@ -7,77 +7,135 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d1633;--panel:#16224a;--line:#26366b;--text:#eef2ff;--muted:#9aa8d6;--accent:#ffc53d;--blue:#3d6bff}
+:root{--bg:#0a0f24;--panel:#121a3a;--line:#243063;--text:#f1f4ff;--muted:#9aa8d6;--red:#ff3b6b;--green:#2bff9a;--gold:#ffd24a;--blue:#4b7bff}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--text);font-family:Rubik,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));background:rgba(13,22,51,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.logo{display:flex;align-items:center;gap:10px;font-family:'Chakra Petch',sans-serif;font-size:1.35rem;font-weight:700}
-.logo svg{width:38px;height:38px}
-.logo b{color:var(--accent)}
-button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font-weight:600}
-.btn{background:var(--blue);color:#fff}.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
-.btn-acc{background:var(--accent);color:#1a1300}
-#user{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
-main{max-width:1100px;margin:0 auto;padding:20px 16px 100px}
-h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.1;margin:8px 0 6px}
-.sub{color:var(--muted);margin-bottom:20px}
-.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:20px}
-.cat{white-space:nowrap;background:var(--panel);color:var(--text);border:1px solid var(--line)}
-.cat.on{background:var(--accent);color:#1a1300;border-color:var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-.item{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.item img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#0a1128}
-.item .b{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
-.item .tag{font-size:.75rem;color:var(--accent)}
-.item h3{font-size:1.05rem}
-.price{font-family:'Chakra Petch',sans-serif;font-size:1.3rem;font-weight:700;color:var(--accent)}
-.item p{color:var(--muted);font-size:.9rem;white-space:pre-wrap}
-.row{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
-.row a,.row button{flex:1;text-align:center;text-decoration:none;padding:9px;border-radius:9px;font-size:.85rem;font-weight:600}
-.wa{background:#1fae5b;color:#fff}.tel{background:var(--blue);color:#fff}
-.share{background:transparent;border:1px solid var(--line);color:var(--text);flex:0 0 44px!important}
-.del{background:#7a1f2b;color:#fff;flex:0 0 auto!important}
-.empty{color:var(--muted);padding:40px 0;text-align:center}
-#fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:none;box-shadow:0 6px 20px rgba(0,0,0,.4)}
-dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;width:min(480px,94vw);padding:20px}
-dialog::backdrop{background:rgba(0,0,0,.6)}
+html{scroll-padding-top:70px}
+body{background:radial-gradient(ellipse at 20% 0,#1a1450 0,transparent 55%),radial-gradient(ellipse at 90% 30%,#3a0f33 0,transparent 50%),var(--bg);background-attachment:fixed;color:var(--text);font-family:Rubik,system-ui,sans-serif;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font-weight:600;color:inherit;background:none}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+/* neon işıqlar */
+.lights{display:flex;justify-content:space-between;padding:0 6px;padding-top:env(safe-area-inset-top);height:calc(16px + env(safe-area-inset-top));overflow:hidden}
+.lights i{width:9px;height:13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);box-shadow:0 0 8px 2px var(--c);animation:tw 1.6s infinite alternate;animation-delay:var(--d)}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+.bar{background:linear-gradient(90deg,#c4143f,#1a9e5b);text-align:center;font-size:.78rem;padding:6px 10px;font-weight:500}
+.snow{position:fixed;top:-10px;color:#fff;pointer-events:none;z-index:1;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh) translateX(30px)}}
+@media (prefers-reduced-motion:reduce){.snow,.lights i{animation:none}}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:6px;padding:10px 12px;background:rgba(10,15,36,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.ic{width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:10px;position:relative}
+.ic:hover{background:var(--panel)}
+.ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.logo{display:flex;align-items:center;gap:8px;font-family:'Chakra Petch',sans-serif;font-size:1.25rem;font-weight:700;margin-right:auto}
+.logo svg{width:36px;height:36px}
+.logo b{color:var(--red);text-shadow:0 0 12px var(--red)}
+.lang{display:flex;gap:2px;background:var(--panel);border-radius:10px;padding:3px}
+.lang button{padding:5px 9px;font-size:.78rem;border-radius:8px;color:var(--muted)}
+.lang button.on{background:var(--blue);color:#fff}
+.badge{position:absolute;top:2px;right:0;background:var(--red);color:#fff;font-size:.65rem;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;box-shadow:0 0 8px var(--red)}
+#sbar{display:none;padding:10px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+#sbar.on{display:block}
+input,textarea,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+main{max-width:1150px;margin:0 auto;padding:18px 14px 110px;position:relative;z-index:2}
+.hero{padding:18px 0 22px}
+.hero h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(2rem,7vw,3.4rem);line-height:1.05;color:#fff;text-shadow:0 0 6px #fff,0 0 18px var(--red),0 0 38px var(--red)}
+.hero h1 em{font-style:normal;color:var(--green);text-shadow:0 0 6px #fff,0 0 18px var(--green),0 0 38px var(--green)}
+.hero p{color:var(--muted);margin-top:10px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:16px}
+.cat{white-space:nowrap;background:var(--panel);border:1px solid var(--line);font-size:.85rem}
+.cat.on{border-color:var(--green);color:var(--green);box-shadow:0 0 12px rgba(43,255,154,.45)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.item:hover{border-color:var(--gold);box-shadow:0 0 18px rgba(255,210,74,.35);transform:translateY(-3px)}
+.pic{position:relative;cursor:pointer;aspect-ratio:3/4;background:#0a1128}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;top:8px;left:8px;background:rgba(10,15,36,.85);border:1px solid var(--gold);border-radius:8px;padding:3px 8px;font-size:.78rem}
+.pr{position:absolute;bottom:0;left:0;right:0;padding:26px 10px 8px;background:linear-gradient(transparent,rgba(5,8,22,.95));font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:1.25rem;color:var(--gold);text-shadow:0 0 10px rgba(255,210,74,.6)}
+.item .b{padding:10px;display:flex;flex-direction:column;gap:9px;flex:1}
+.item h3{font-size:.92rem;line-height:1.25;cursor:pointer}
+.row{display:flex;gap:6px;margin-top:auto}
+.add{flex:1;background:var(--red);color:#fff;padding:9px 6px;font-size:.82rem;box-shadow:0 0 12px rgba(255,59,107,.5)}
+.sh,.del{padding:0 10px;border:1px solid var(--line);font-size:.8rem}
+.del{background:#7a1f2b;border:0}
+.empty{color:var(--muted);padding:40px 0;text-align:center;grid-column:1/-1}
+#fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:none;z-index:9;background:var(--gold);color:#1a1300;box-shadow:0 0 20px rgba(255,210,74,.6)}
+/* drawers */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:30;display:none}
+.ov.on{display:block}
+.dr{position:fixed;top:0;bottom:0;width:min(340px,88vw);background:var(--panel);z-index:31;padding:16px;padding-top:calc(16px + env(safe-area-inset-top));overflow:auto;transition:transform .25s;border:1px solid var(--line)}
+#menu{left:0;transform:translateX(-105%)}#cart{right:0;transform:translateX(105%)}
+.dr.on{transform:none}
+.dr h2{font-family:'Chakra Petch',sans-serif;margin-bottom:12px}
+.mi{display:block;width:100%;text-align:left;padding:12px;border-radius:10px;border:1px solid transparent}
+.mi:hover,.mi.on{background:var(--bg);border-color:var(--line)}
+.sep{height:1px;background:var(--line);margin:12px 0}
+.ci{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ci img{width:54px;height:54px;border-radius:8px;object-fit:cover}
+.ci div{flex:1;font-size:.85rem}.ci small{color:var(--gold)}
+.q{display:flex;align-items:center;gap:6px}.q button{padding:2px 9px;background:var(--bg);border:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;font-weight:700;margin:14px 0;font-size:1.1rem}
+.wa{display:block;text-align:center;text-decoration:none;background:#1fae5b;color:#fff;padding:13px;border-radius:12px;font-weight:600;width:100%}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;width:min(480px,94vw);padding:18px;max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog img.big{width:100%;border-radius:12px;max-height:50vh;object-fit:cover}
 label{display:block;font-size:.85rem;color:var(--muted);margin:12px 0 4px}
-input,textarea,select{width:100%;padding:10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
 textarea{min-height:90px}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--accent);color:#1a1300;padding:10px 16px;border-radius:10px;font-weight:600;display:none;z-index:20}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gap{display:flex;gap:8px;margin-top:14px}.gap>*{flex:1}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--green);color:#04210f;padding:10px 16px;border-radius:10px;font-weight:600;display:none;z-index:50}
 </style>
 </head>
 <body>
+<div class="lights" id="lights"></div>
+<div class="bar" data-i="bar">Sifarişlər WhatsApp ilə qəbul olunur: +994 99 740 79 39</div>
 <header>
+  <button class="ic" id="mBtn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   <div class="logo">
-    <svg viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="9" fill="#3d6bff"/><path d="M11 13h18M11 20h12M11 27h18" stroke="#ffc53d" stroke-width="4" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 40 40"><rect x="2" y="9" width="36" height="29" rx="9" fill="#4b7bff"/><path d="M11 20h18M11 26h12M11 32h18" stroke="#ffd24a" stroke-width="3.5" stroke-linecap="round"/><path d="M7 11 20 1l13 10z" fill="#ff3b6b"/><circle cx="20" cy="2.5" r="3" fill="#fff"/></svg>
     <span>BRK<b>Games</b></span>
   </div>
-  <div id="user"><button class="btn" id="loginBtn">Giriş</button></div>
+  <button class="ic" id="sBtn" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <div class="lang"><button data-l="az" class="on">AZ</button><button data-l="tr">TR</button></div>
+  <button class="ic" id="cBtn" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span class="badge" id="cCount" style="display:none">0</span></button>
 </header>
+<div id="sbar"><input id="q" data-ph="search" placeholder="Oyun və ya hesab axtar…"></div>
 
 <main>
-  <h1>PlayStation oyunları və hesablar</h1>
-  <p class="sub">Kataloq seçin, elana baxın, birbaşa WhatsApp-dan yazın.</p>
+  <section class="hero">
+    <h1><span data-i="h1">Noel</span> <em data-i="h2">Kampaniyası</em></h1>
+    <p data-i="sub">PlayStation oyunları, balans və hesablar — sifarişi sepetdən WhatsApp-a göndər.</p>
+  </section>
   <div class="cats" id="cats"></div>
-  <div class="grid" id="grid"><div class="empty">Yüklənir…</div></div>
+  <div class="grid" id="grid"><div class="empty" data-i="load">Yüklənir…</div></div>
 </main>
 
-<button class="btn-acc" id="fab">+ Elan əlavə et</button>
+<button id="fab" data-i="newAd">+ Elan əlavə et</button>
+
+<div class="ov" id="ov"></div>
+<aside class="dr" id="menu">
+  <h2 data-i="cats">Kataloqlar</h2>
+  <div id="mCats"></div>
+  <div class="sep"></div>
+  <div id="mUser"></div>
+</aside>
+<aside class="dr" id="cart">
+  <h2 data-i="cart">Sepet</h2>
+  <div id="cItems"></div>
+  <div class="tot"><span data-i="total">Cəmi</span><span id="cTot">0 ₼</span></div>
+  <a class="wa" id="order" target="_blank" rel="noopener" data-i="order">WhatsApp ilə sifariş ver</a>
+  <button style="width:100%;margin-top:8px;color:var(--muted)" id="clear" data-i="clear">Sepeti təmizlə</button>
+</aside>
+
+<dialog id="det"></dialog>
 
 <dialog id="dlg">
-  <h2 style="font-family:'Chakra Petch'">Yeni elan</h2>
-  <label>Kataloq</label><select id="fCat"></select>
-  <label>Elan adı</label><input id="fTitle" maxlength="80">
-  <label>Qiymət (AZN)</label><input id="fPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="məs. 25">
-  <label>Elan açıqlaması</label><textarea id="fDesc" maxlength="1500"></textarea>
-  <label>Elan şəkli</label><input type="file" id="fImg" accept="image/*">
-  <label>Mobil nömrə</label><input value="+994 99 740 79 39" disabled>
-  <div class="row" style="margin-top:16px">
-    <button class="btn-ghost" id="cancel">Ləğv et</button>
-    <button class="btn-acc" id="save">Paylaş</button>
-  </div>
+  <h2 style="font-family:'Chakra Petch'" data-i="newAdT">Yeni elan</h2>
+  <label data-i="fCat">Kataloq</label><select id="fCat"></select>
+  <label data-i="fTitle">Elan adı</label><input id="fTitle" maxlength="80">
+  <label data-i="fPrice">Qiymət (AZN)</label><input id="fPrice" type="number" min="0" step="0.01" inputmode="decimal">
+  <label data-i="fDesc">Elan açıqlaması</label><textarea id="fDesc" maxlength="1500"></textarea>
+  <label data-i="fImg">Elan şəkli (3:4 şaquli tövsiyə olunur)</label><input type="file" id="fImg" accept="image/*">
+  <label data-i="fPhone">Mobil nömrə</label><input value="+994 99 740 79 39" disabled>
+  <div class="gap"><button style="border:1px solid var(--line)" id="cancel" data-i="cancel">Ləğv et</button><button style="background:var(--gold);color:#1a1300" id="save" data-i="share">Paylaş</button></div>
 </dialog>
 <div id="toast"></div>
 
@@ -86,7 +144,6 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getDatabase, ref, push, remove, onValue, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-// 🔧 Firebase konsolundan öz məlumatlarınızı bura yapışdırın
 const firebaseConfig = {
   apiKey: "AIzaSyAyAvj9cWH4whxBG5cne4w3qoFW3R25e0c",
   authDomain: "brkgames-e978e.firebaseapp.com",
@@ -96,117 +153,102 @@ const firebaseConfig = {
   messagingSenderId: "226119408186",
   appId: "1:226119408186:web:f80fbcab83d1bfb78cb303"
 };
-
-const ADMIN = "berkayxrgbeta@gmail.com";
-const PHONE = "+994 99 740 79 39";
-const PHONE_RAW = "994997407939";
+const ADMIN = "berkayxrgbeta@gmail.com", PHONE = "+994 99 740 79 39", WA = "994997407939";
 const CATS = [
-  "🛜❌ Offline Oyunlar",
-  "💵🇹🇷 Balans Artımı",
-  "🛜🇹🇷 Şəxsi Hesaba Oyun Alınması",
-  "🇹🇷🇺🇦 Ukrayna/Türkiyə Hesab Açılması",
-  "🛜✅ PSN Paylaşımlı Hesab"
+  { k:"off",  e:"🛜❌", az:"Offline Oyunlar", tr:"Çevrimdışı Oyunlar" },
+  { k:"bal",  e:"💵🇹🇷", az:"Balans Artımı", tr:"Bakiye Yükleme" },
+  { k:"buy",  e:"🛜🇹🇷", az:"Şəxsi Hesaba Oyun Alınması", tr:"Kişisel Hesaba Oyun Alımı" },
+  { k:"open", e:"🇹🇷🇺🇦", az:"Ukrayna/Türkiyə Hesab Açılması", tr:"Ukrayna/Türkiye Hesap Açılışı" },
+  { k:"psn",  e:"🛜✅", az:"PSN Paylaşımlı Hesab", tr:"PSN Paylaşımlı Hesap" }
 ];
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app), db = getDatabase(app);
+const T = {
+  az:{bar:"Sifarişlər WhatsApp ilə qəbul olunur: "+PHONE,h1:"Noel",h2:"Kampaniyası",sub:"PlayStation oyunları, balans və hesablar — sifarişi sepetdən WhatsApp-a göndər.",load:"Yüklənir…",newAd:"+ Elan əlavə et",newAdT:"Yeni elan",cats:"Kataloqlar",all:"Hamısı",cart:"Sepet",total:"Cəmi",order:"WhatsApp ilə sifariş ver",clear:"Sepeti təmizlə",fCat:"Kataloq",fTitle:"Elan adı",fPrice:"Qiymət (AZN)",fDesc:"Elan açıqlaması",fImg:"Elan şəkli (3:4 şaquli tövsiyə olunur)",fPhone:"Mobil nömrə",cancel:"Ləğv et",share:"Paylaş",search:"Oyun və ya hesab axtar…",addC:"Sepetə at",added:"Sepetə əlavə olundu",none:"Bu kataloqda elan tapılmadı.",emptyC:"Sepet boşdur",login:"Giriş",logout:"Çıxış",del:"Sil",delQ:"Silmək üçün yenidən basın",deleted:"Elan silindi",copied:"Link kopyalandı",close:"Bağla",wa:"WhatsApp ilə yaz",hi:"Salam, sifariş vermək istəyirəm:",hi1:"Salam, elan:",fail:"Paylaşılmadı — admin girişini yoxlayın",needT:"Elan adını yazın",posted:"Elan paylaşıldı"},
+  tr:{bar:"Siparişler WhatsApp ile alınır: "+PHONE,h1:"Noel",h2:"Kampanyası",sub:"PlayStation oyunları, bakiye ve hesaplar — siparişi sepetten WhatsApp'a gönder.",load:"Yükleniyor…",newAd:"+ İlan ekle",newAdT:"Yeni ilan",cats:"Kataloglar",all:"Tümü",cart:"Sepet",total:"Toplam",order:"WhatsApp ile sipariş ver",clear:"Sepeti temizle",fCat:"Katalog",fTitle:"İlan adı",fPrice:"Fiyat (AZN)",fDesc:"İlan açıklaması",fImg:"İlan görseli (3:4 dikey önerilir)",fPhone:"Cep numarası",cancel:"İptal",share:"Paylaş",search:"Oyun veya hesap ara…",addC:"Sepete at",added:"Sepete eklendi",none:"Bu katalogda ilan bulunamadı.",emptyC:"Sepet boş",login:"Giriş",logout:"Çıkış",del:"Sil",delQ:"Silmek için tekrar basın",deleted:"İlan silindi",copied:"Link kopyalandı",close:"Kapat",wa:"WhatsApp ile yaz",hi:"Merhaba, sipariş vermek istiyorum:",hi1:"Merhaba, ilan:",fail:"Paylaşılmadı — admin girişini kontrol edin",needT:"İlan adını yazın",posted:"İlan paylaşıldı"}
+};
+const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getDatabase(app);
 const $ = id => document.getElementById(id);
-let items = [], cur = "Hamısı", isAdmin = false;
-
-const toast = t => { $("toast").textContent = t; $("toast").style.display = "block"; setTimeout(() => $("toast").style.display = "none", 2200); };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lang = "az", items = [], cur = "all", term = "", isAdmin = false, user = null, cart = {};
+try { lang = localStorage.getItem("brk_lang") || "az"; cart = JSON.parse(localStorage.getItem("brk_cart") || "{}"); } catch {}
+const t = k => T[lang][k];
+const toast = m => { $("toast").textContent = m; $("toast").style.display = "block"; setTimeout(() => $("toast").style.display = "none", 2000); };
+const saveCart = () => { try { localStorage.setItem("brk_cart", JSON.stringify(cart)); } catch {} };
+const catOf = k => CATS.find(c => c.k === k) || CATS[0];
+
+// işıqlar və qar
+const cols = ["#ff3b6b","#2bff9a","#ffd24a","#4b7bff"];
+$("lights").innerHTML = Array.from({length:34}, (_, i) => `<i style="--c:${cols[i%4]};--d:${(i%5)*.3}s"></i>`).join("");
+for (let i = 0; i < 26; i++) { const s = document.createElement("span"); s.className = "snow"; s.textContent = "❄"; s.style.cssText = `left:${Math.random()*100}vw;font-size:${8+Math.random()*12}px;animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*12}s`; document.body.appendChild(s); }
+
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i]").forEach(e => e.textContent = t(e.dataset.i));
+  document.querySelectorAll("[data-ph]").forEach(e => e.placeholder = t(e.dataset.ph));
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
+  $("fCat").innerHTML = CATS.map(c => `<option value="${c.k}">${c.e} ${c[lang]}</option>`).join("");
+  drawCats(); drawUser(); draw(); drawCart();
+}
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => { lang = b.dataset.l; try { localStorage.setItem("brk_lang", lang); } catch {} applyLang(); });
 
 function drawCats(){
-  $("cats").innerHTML = ["Hamısı", ...CATS].map(c => `<button class="cat ${c===cur?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
-  $("cats").querySelectorAll("button").forEach(b => b.onclick = () => { cur = b.dataset.c; drawCats(); draw(); });
+  const all = [{k:"all", e:"🎮", [lang]:t("all")}, ...CATS];
+  $("cats").innerHTML = all.map(c => `<button class="cat ${c.k===cur?"on":""}" data-c="${c.k}">${c.e} ${c[lang]}</button>`).join("");
+  $("mCats").innerHTML = all.map(c => `<button class="mi ${c.k===cur?"on":""}" data-c="${c.k}">${c.e} ${c[lang]}</button>`).join("");
+  document.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { cur = b.dataset.c; closeAll(); drawCats(); draw(); });
 }
-$("fCat").innerHTML = CATS.map(c => `<option>${esc(c)}</option>`).join("");
+function drawUser(){
+  $("mUser").innerHTML = user
+    ? `<p style="font-size:.85rem;color:var(--muted);margin-bottom:8px">${esc(user.email)}${isAdmin?" (admin)":""}</p><button class="mi" id="out">${t("logout")}</button>`
+    : `<button class="mi" id="login">🔑 ${t("login")}</button>`;
+  if (user) $("out").onclick = () => { signOut(auth); closeAll(); };
+  else $("login").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).then(closeAll).catch(() => toast("Error"));
+}
 
 function draw(){
-  const list = cur === "Hamısı" ? items : items.filter(i => i.cat === cur);
-  if (!list.length) { $("grid").innerHTML = `<div class="empty">Bu kataloqda hələ elan yoxdur.</div>`; return; }
+  const q = term.toLowerCase();
+  const list = items.filter(i => (cur === "all" || i.cat === cur) && (!q || (i.title + " " + (i.desc||"")).toLowerCase().includes(q)));
+  if (!list.length) { $("grid").innerHTML = `<div class="empty">${t("none")}</div>`; return; }
   $("grid").innerHTML = list.map(i => `
     <article class="item" id="e-${i.id}">
-      ${i.img ? `<img src="${i.img}" alt="${esc(i.title)}" loading="lazy">` : ""}
+      <div class="pic" data-o="${i.id}">
+        ${i.img ? `<img src="${i.img}" alt="${esc(i.title)}" loading="lazy">` : ""}
+        <span class="tag">${catOf(i.cat).e}</span>
+        ${i.price ? `<div class="pr">${esc(i.price)} ₼</div>` : ""}
+      </div>
       <div class="b">
-        <span class="tag">${esc(i.cat)}</span>
-        <h3>${esc(i.title)}</h3>
-        ${i.price ? `<div class="price">${esc(i.price)} ₼</div>` : ""}
-        <p>${esc(i.desc)}</p>
+        <h3 data-o="${i.id}">${esc(i.title)}</h3>
         <div class="row">
-          <a class="wa" href="https://wa.me/${PHONE_RAW}?text=${encodeURIComponent("Salam, elan: " + i.title + (i.price ? " — " + i.price + " AZN" : ""))}" target="_blank" rel="noopener">WhatsApp ilə yaz</a>
-          <button class="share" data-s="${i.id}" aria-label="Paylaş">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
-          </button>
-          ${isAdmin ? `<button class="del" data-d="${i.id}">Sil</button>` : ""}
+          <button class="add" data-a="${i.id}">🛒 ${t("addC")}</button>
+          <button class="sh" data-s="${i.id}" aria-label="${t("share")}">↗</button>
+          ${isAdmin ? `<button class="del" data-d="${i.id}">${t("del")}</button>` : ""}
         </div>
       </div>
     </article>`).join("");
+  document.querySelectorAll("[data-o]").forEach(e => e.onclick = () => openDet(e.dataset.o));
+  document.querySelectorAll("[data-a]").forEach(b => b.onclick = () => addCart(b.dataset.a));
   document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => share(b.dataset.s));
   document.querySelectorAll("[data-d]").forEach(b => b.onclick = () => removeItem(b.dataset.d));
 }
 
+function openDet(id){
+  const i = items.find(x => x.id === id); if (!i) return;
+  const msg = t("hi1") + " " + i.title + (i.price ? " — " + i.price + " AZN" : "");
+  $("det").innerHTML = `${i.img ? `<img class="big" src="${i.img}" alt="">` : ""}
+    <p style="margin-top:10px;font-size:.8rem;color:var(--gold)">${catOf(i.cat).e} ${catOf(i.cat)[lang]}</p>
+    <h2 style="margin:4px 0">${esc(i.title)}</h2>
+    ${i.price ? `<div style="font-family:'Chakra Petch';font-size:1.5rem;color:var(--gold)">${esc(i.price)} ₼</div>` : ""}
+    <p style="color:var(--muted);white-space:pre-wrap;margin-top:8px">${esc(i.desc)}</p>
+    <div class="gap"><button class="add" id="dA">🛒 ${t("addC")}</button><a class="wa" style="padding:10px" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${t("wa")}</a></div>
+    <div class="gap"><button style="border:1px solid var(--line)" id="dS">↗ ${t("share")}</button><button style="border:1px solid var(--line)" id="dC">${t("close")}</button></div>`;
+  $("dA").onclick = () => addCart(id); $("dS").onclick = () => share(id); $("dC").onclick = () => $("det").close();
+  $("det").showModal();
+}
+
 async function share(id){
-  const it = items.find(i => i.id === id);
-  const url = location.origin + location.pathname + "#e-" + id;
-  try {
-    if (navigator.share) await navigator.share({ title: it.title, text: it.title + " — BRKGames", url });
-    else { await navigator.clipboard.writeText(url); toast("Link kopyalandı"); }
-  } catch {}
+  const i = items.find(x => x.id === id), url = location.origin + location.pathname + "#e-" + id;
+  try { if (navigator.share) await navigator.share({ title: i.title, text: i.title + " — BRKGames", url }); else { await navigator.clipboard.writeText(url); toast(t("copied")); } } catch {}
 }
-
-let delArm = null;
+let arm = null;
 async function removeItem(id){
-  if (delArm !== id) { delArm = id; toast("Silmək üçün yenidən basın"); setTimeout(() => delArm = null, 3000); return; }
-  await remove(ref(db, "elanlar/" + id)); toast("Elan silindi");
-}
-
-onValue(ref(db, "elanlar"), snap => {
-  items = Object.entries(snap.val() || {}).map(([id, d]) => ({ id, ...d })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-  draw();
-  if (location.hash) document.querySelector(location.hash)?.scrollIntoView({ behavior: "smooth" });
-}, () => $("grid").innerHTML = `<div class="empty">Elanlar yüklənmədi. Firebase ayarlarını yoxlayın.</div>`);
-
-onAuthStateChanged(auth, u => {
-  isAdmin = !!u && u.email === ADMIN;
-  $("fab").style.display = isAdmin ? "block" : "none";
-  $("user").innerHTML = u
-    ? `<span>${esc(u.email)}${isAdmin ? " (admin)" : ""}</span><button class="btn-ghost" id="out">Çıxış</button>`
-    : `<button class="btn" id="loginBtn">Giriş</button>`;
-  if (u) $("out").onclick = () => signOut(auth);
-  else $("loginBtn").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => toast("Giriş alınmadı"));
-  draw();
-});
-
-// Şəkli kiçildib saxlayırıq (Firebase Storage lazım deyil)
-function shrink(file){
-  return new Promise((res, rej) => {
-    const img = new Image();
-    img.onload = () => {
-      const s = Math.min(1, 900 / img.width), c = document.createElement("canvas");
-      c.width = img.width * s; c.height = img.height * s;
-      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-      res(c.toDataURL("image/jpeg", 0.75));
-    };
-    img.onerror = rej; img.src = URL.createObjectURL(file);
-  });
-}
-
-$("fab").onclick = () => $("dlg").showModal();
-$("cancel").onclick = () => $("dlg").close();
-$("save").onclick = async () => {
-  const price = $("fPrice").value.trim(), title = $("fTitle").value.trim(), desc = $("fDesc").value.trim(), f = $("fImg").files[0];
-  if (!title) return toast("Elan adını yazın");
-  $("save").disabled = true;
-  try {
-    const img = f ? await shrink(f) : "";
-    await push(ref(db, "elanlar"), { cat: $("fCat").value, title, price, desc, img, phone: PHONE, createdAt: serverTimestamp() });
-    $("dlg").close(); $("fTitle").value = $("fDesc").value = $("fPrice").value = ""; $("fImg").value = "";
-    toast("Elan paylaşıldı");
-  } catch { toast("Paylaşılmadı — admin girişini yoxlayın"); }
-  $("save").disabled = false;
-};
-drawCats();
-</script>
-</body>
-</html>
+  if (arm !== id) { arm = id; toast(t("delQ")); setTimeout(() => arm = null, 3000); return; }
+  await remove(ref(db, "elanlar/" + id)); delete cart[id]; saveCart(); toast(t("d
